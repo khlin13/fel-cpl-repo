@@ -4,9 +4,10 @@
 ## Description
 
 This Repository is only for private usage in purpose of communicating between computers from the lab and my personal laptop. 
-It consists of two parts: 
-    * Tutorials
-    * Homeworks
+It consists of two parts:
+
+* *Tutorials*
+* *Homeworks*
 
 
 ## List of Homeworks
