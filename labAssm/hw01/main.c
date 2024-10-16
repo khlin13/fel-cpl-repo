@@ -1,14 +1,12 @@
 #include <stdio.h>
 
-int gcd(int *x, int *y) {
-	int a = (*x <= *y) ? *x:*y;  //min
-	int b = (*x >= *y) ? *x:*y;  //max
-	int r = b%a;
+int gcd(int x, int y) {
+	int r = y%x;
 	if (r!=0) {
-		b = a; a = r;
-		return gcd(&b,&a);
+		y = x; x = r;
+		return gcd(x,y);
 	}
-	else return a;
+	else return x;
 }
 
 int main(void) {
@@ -20,8 +18,9 @@ int main(void) {
 		return 1;
 	}
 	else if (n == 0) printf("0\n"); 
+	else if (d == 1) printf("%i\n", n);
 	else {
-		int gcd_ = gcd(&n, &d);
+		int gcd_ = gcd(n, d);
 		printf("%d / %d\n", n/gcd_, d/gcd_);
 	}
 	return 0;
