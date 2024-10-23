@@ -1,0 +1,20 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+
+
+typedef struct {
+	char name[30];
+	int age;
+	char address[60];
+	int dob[3];
+} PersonInfo;
+
+
+int main(int argc, char *argv[]) {
+	int N = 20;
+	PersonInfo *Contacts = malloc(sizeof(PersonInfo) * N);
+	Contacts->user1.age = 25;
+	printf("Age: %d\n", user1.age);	
+	return 0;
+}
