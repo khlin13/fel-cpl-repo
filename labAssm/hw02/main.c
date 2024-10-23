@@ -31,6 +31,87 @@ int char2int(char operand[], int size, long long int* op_int, short int* multipl
 	return 0;
 }
 
+
+int calculate(long long int* result, int operation, long long int op1, int neg1, long long int op2, int neg2) {
+	// perform four basic calculation
+	switch (operation) {
+	case 1:  // add
+		if (neg1) op1 = -op1;
+		if (neg2) op2 = -op2;
+		*result = op1 + op2;
+		break;
+	case 2:  // subtract
+		if (neg1) op1 = -op1;
+		if (neg2) op2 = -op2;
+		*result = op1 - op2;
+		break;
+	case 3:  // multiply
+		*result = op1 * op2;
+		if (neg1 != neg2) *result = -(*result);
+		break;
+	case 4:  // divide
+		if (op2 == 0) {printf("Error: Division by zero\n"); return 3;}
+		*result = op1 / op2;
+		if (neg1 != neg2) *result = -(*result);
+		break;
+	default:
+		printf("Error: wrong operator\n");
+		return 2;
+	}
+	return 0;
+}
+
+
+int print_result(char otype, long long int result) {
+	// printing the result in desired format <d, o, x>
+	if (otype == 'd') printf("%lld\n", result);
+	else if (otype == 'o') {
+		char result_o[33];
+		int i = 0;
+		long long int temp = result;
+		
+		if (temp < 0) { // checking if temp is negative
+			temp = -temp;
+			printf("-");
+		}
+		while (temp > 8 && i < 33) {
+			result_o[i] = '0' + (temp % 8);
+			temp = temp / 8;
+			i++;
+		}
+		result_o[i] = '0' + temp;
+		printf("0");  // printig prefix
+		for (; i >= 0; i--) printf("%c", result_o[i]);
+	}
+	else if (otype == 'x') {
+		char result_x[33];
+		int i = 0;
+		long long int temp = result;
+		int r;  // remainder
+		if (temp < 0) { // checking if temp is negative
+			temp = -temp;
+			printf("-");
+		}
+		while (temp > 16 && i < 33) {
+			r = temp % 16;
+			if (r < 10) result_x[i] = '0' + r;
+			else result_x[i] = 'A' + r - 10;
+			temp = temp / 16;
+			i++;
+		}
+		if (temp < 10) result_x[i] = '0' + temp;
+		else result_x[i] = 'A' + temp - 10;
+		printf("0");  // printing prefix
+		printf("x");  // printing prefix
+		for (; i >= 0; i--) printf("%c", result_x[i]);
+	}
+	else {
+		printf("Error: unknown error\n"); 
+		return 1;
+	}
+}
+
+
 int main(int argc, char *argv[]) {
 	char otype;
 	if (argc>1) otype = *(argv[1]);  // output number system	
@@ -59,7 +140,6 @@ int main(int argc, char *argv[]) {
 			if (operator[0] == '-') operation = 2;
 			if (operator[0] == '*') operation = 3;
 			if (operator[0] == '/') operation = 4;
-			char itype;
 			long long int op1 = 0;  // operand1 in decimal
 			long long int op2 = 0;  // operand2 in decimal
 			short int mp1 = 10;  // set decimal as default
@@ -72,86 +152,36 @@ int main(int argc, char *argv[]) {
 			error = char2int(operand1, 33, &op1, &mp1, &neg1);
 			//printf("op1: %lld\n", op1);
 			//printf("neg1: %d\n", neg1);
-			if (error) {printf("Error: wrong operands\n"); return 3;}
+			if (error) {
+				printf("Error: wrong operands\n"); 
+				return 3;
+			}
 
 			// check 2nd operand
 			error = char2int(operand2, 33, &op2, &mp2, &neg2);
 			//printf("op2: %lld\n", op2);
 			//printf("neg2: %d\n", neg2);
-			if (error) {printf("Error: wrong operandsi\n"); return 3;}
+			if (error) {
+				printf("Error: wrong operandsi\n"); 
+				return 3;
+			}
 
 			// perform four basic calculation
 			long long int result;
-			switch (operation) {
-			case 1:  // add
-				if (neg1) op1 = -op1;
-				if (neg2) op2 = -op2;
-				result = op1 + op2;
-				break;
-			case 2:  // subtract
-				if (neg1) op1 = -op1;
-				if (neg2) op2 = -op2;
-				result = op1 - op2;
-				break;
-			case 3:  // multiply
-				result = op1 * op2;
-				if (neg1 != neg2) result = -result;
-				break;
-			case 4:  // divide
-				result = op1 / op2;
-				if (neg1 != neg2) result = -result;
-				break;
-			default:
-				printf("Error: wrong operator\n");
-				return 2;
-			}
+			error = calculate(&result, operation, op1, neg1, op2, neg2);
+			if (error != 0) return error;
 			
-			// printing the result in desired format <d, o, x>
-			if (otype == 'd') printf("%lld\n", result);
-			else if (otype == 'o') {
-				char result_o[33];
-				int i = 0;
-				long long int temp = result;
-				
-				if (temp < 0) { // checking if temp is negative
-					temp = -temp;
-					printf("-");
-				}
-				while (temp > 8 && i < 33) {
-					result_o[i] = '0' + (temp % 8);
-					temp = temp / 8;
-					i++;
-				}
-				result_o[i] = '0' + temp;
-				printf("0");  // printig prefix
-				for (; i >= 0; i--) printf("%c", result_o[i]);
-			}
-			else if (otype == 'x') {
-				char result_x[33];
-				int i = 0;
-				long long int temp = result;
-				int r;  // remainder
-				if (temp < 0) { // checking if temp is negative
-					temp = -temp;
-					printf("-");
-				}
-				while (temp > 16 && i < 33) {
-					r = temp % 16;
-					if (r < 10) result_x[i] = '0' + r;
-					else result_x[i] = 'A' + r - 10;
-					temp = temp / 16;
-					i++;
-				}
-				if (temp < 10) result_x[i] = '0' + temp;
-				else result_x[i] = 'A' + temp - 10;
-				printf("0");  // printing prefix
-				printf("x");  // printing prefix
-				for (; i >= 0; i--) printf("%c", result_x[i]);
-			}
-			else {printf("Error: unknown error\n"); return 1;}
+			// print the result
+			if (print_result(otype, result) != 0) return 1;
 		}
-		else printf("Error: wrong operator\n"); return 2;
+		else {
+			printf("Error: wrong operator\n"); 
+			return 2;
+		}
 	}
-	else printf("Error: unknown error\n"); return 1;
+	else {
+		printf("Error: unknown error\n"); 
+		return 1;
+	}
 	return 0;
 }
