@@ -1,7 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-
 typedef struct {
 	char name[30];
 	int age;
@@ -23,32 +22,38 @@ int main(int argc, char *argv[]) {
 		printf("Enter 2 to view contacts\n");
 		printf("Enter 3 to exit\n");
 		if(scanf("%d", &inputno) != 1) return 1;
-		printf("Choice: %d", inputno);
+		getchar();
+		printf("Choice: %d\n", inputno);
 		switch (inputno) {
 			case 1:
 				// add new contact
 				PersonInfo user;
 				printf("Enter user's name: ");
-				scanf("%s\n", user.name);
+				scanf("%[^\n]", user.name);
+				//getchar();
 				printf("Enter age: ");
-				scanf("%d\n", &(user.age));
+				scanf("%d", &(user.age));
+				getchar();
 				printf("Enter address: ");
-				scanf("%s\n", user.address);
+				scanf("%[^\n]", user.address);
+				getchar();
 				printf("Enter date of birth: ");
-				scanf("%d . %d . %d\n", &(user.dob[0]), &(user.dob[1]), &(user.dob[2]));
-				Contacts[idx] = user;
+				scanf("%d . %d . %d", &(user.dob[0]), &(user.dob[1]), &(user.dob[2]));
+				Contacts[idx++] = user;
+				getchar();
 				printf("New user is created.\n");
 				break;
 	
 			case 2:
 				// view contacts and continue
 				for (int i=0; i < idx; i ++) {
-					printf("===User %d===", i);
-					printf("Name: %s", Contacts[i].name);
-					printf("Age: %d", Contacts[i].age);
-					printf("Address: %s", Contacts[i].address);
-					printf("Date of Birth: %d.%d.%d", Contacts[i].dob[0], Contacts[i].dob[1], Contacts[i].dob[2]);
+					printf("===User %d===\n", i);
+					printf("Name: %s\n", Contacts[i].name);
+					printf("Age: %d\n", Contacts[i].age);
+					printf("Address: %s\n", Contacts[i].address);
+					printf("Date of Birth: %d.%d.%d\n\n", Contacts[i].dob[0], Contacts[i].dob[1], Contacts[i].dob[2]);
 				}
+				printf("-----------------------------\n");
 				break;
 	
 			case 3:
