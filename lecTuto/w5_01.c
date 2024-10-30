@@ -30,7 +30,7 @@ int main(int argc, char *argv[]) {
 				PersonInfo user;
 				printf("Enter user's name: ");
 				scanf("%[^\n]", user.name);
-				//getchar();
+				getchar();
 				printf("Enter age: ");
 				scanf("%d", &(user.age));
 				getchar();
@@ -44,7 +44,7 @@ int main(int argc, char *argv[]) {
 				printf("New user is created.\n");
 				break;
 	
-			case 2:
+				case 2:
 				// view contacts and continue
 				for (int i=0; i < idx; i ++) {
 					printf("===User %d===\n", i);
