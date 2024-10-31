@@ -109,6 +109,7 @@ int print_result(char otype, long long int result) {
 		printf("Error: unknown error\n"); 
 		return 1;
 	}
+	return 0;
 }
 
 
@@ -150,8 +151,6 @@ int main(int argc, char *argv[]) {
 			// check 1st operand
 			int error;
 			error = char2int(operand1, 33, &op1, &mp1, &neg1);
-			//printf("op1: %lld\n", op1);
-			//printf("neg1: %d\n", neg1);
 			if (error) {
 				printf("Error: wrong operands\n"); 
 				return 3;
@@ -159,8 +158,6 @@ int main(int argc, char *argv[]) {
 
 			// check 2nd operand
 			error = char2int(operand2, 33, &op2, &mp2, &neg2);
-			//printf("op2: %lld\n", op2);
-			//printf("neg2: %d\n", neg2);
 			if (error) {
 				printf("Error: wrong operandsi\n"); 
 				return 3;
