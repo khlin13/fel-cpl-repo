@@ -14,10 +14,11 @@ It consists of two parts:
 
 - [x] HW00 - Workspace preparation
 - [x] HW01 - Reducing fractions
-- [ ] HW02 - Calculator
-- [ ] HW03 - Strings
-- [ ] HW04 - String library
-- [ ] HW05 - Data searching and processing
+- [x] HW02 - Calculator
+- [x] HW03 - Strings
+- [ ] HW04 - Calculator (Big Data)
+- [ ] HW05 - String library
+- [ ] HW06 - Data searching and processing
 
 
 ## Credits
