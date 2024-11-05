@@ -1,0 +1,2 @@
+syentos 100
+mil 1000
