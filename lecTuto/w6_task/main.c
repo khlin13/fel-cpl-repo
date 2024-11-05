@@ -80,7 +80,7 @@ void printContact(const char * file_path) {
 
 
 int main() {
-	const char file_path[] = "w6_contacts.txt";
+	const char file_path[] = "data.txt";
 	// print function
 	printContact(file_path);
 
