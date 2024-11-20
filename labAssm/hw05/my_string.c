@@ -103,12 +103,12 @@ void my_strcat(char **dest, const char *src) {
 	int src_length = 0;
 	while (*(*dest+dest_length) != 0) dest_length++;
 	while (*(src+src_length) != 0) src_length++;
-	printf("dest_length: %d, src_length: %d\n", dest_length, src_length);
-	char *result = malloc((dest_length + src_length) * sizeof(char));
+	char *result = malloc((dest_length + src_length + 1) * sizeof(char));
 	for (int i = 0; i < dest_length; i++)
 		*(result+i) = *(*dest+i);
 	for (int i = 0; i < src_length; i++)
 		*(result+dest_length+i) = *(src+i);
+	*(result+dest_length+src_length) = 0; // end null char
 	*dest = result;
 }
 
@@ -121,37 +121,54 @@ unsigned long my_strstr_match(const char *str, const char *substr, char **begin)
  * param[out] begin      pointer to the beginning of the found substring or null pointer if not found
  * return The length of the found substring segment.
  * ------------------------------------------------------------------------------------ */
-	if (*begin != (char*)0) free(*begin);
+	*begin = "";
 	unsigned long length = 0;
-	
 	int substr_found = 0;
-	int substr_start_idx = 0;
 	int str_pos = 0;
-//	int char_group = 0;  // default=0; []=1; [^]=-1
 	while(*(str+str_pos) != 0) {
-		if (!substr_found) {
-			int i = 0;
-			int substr_pos = 0;
-			while (*(str+str_pos+i) == *(substr+substr_pos)) {
-				if (*(str+str_pos+i) == 0) break;
-				if (*(substr+substr_pos) == 0) {
-					substr_start_idx = str_pos;
-					substr_found = 1;
-					break;
-				}
-				i++;
-				substr_pos++;
+		if (substr_found) break;
+		
+		int i = 0;
+		int substr_pos = 0;
+		unsigned long length_count = 0;	
+		while (1) {
+			if (*(substr+substr_pos) == 0) {
+				*begin = (char*) str+str_pos;
+				substr_found = 1;
+				length = length_count;
+				break;
 			}
+			if (*(str+str_pos + i) == 0) break;
+recheck:
+			switch(*(substr+substr_pos)) {
+				case '[':
+					substr_pos++;
+					while(*(str+str_pos+i) != *(substr+substr_pos)) {
+						if (*(substr+substr_pos) == '^') goto recheck;
+						else if (*(substr+substr_pos) == ']') goto notfound;
+						substr_pos++;
+					}
+					// when matched word is found
+					while (*(substr+substr_pos) != ']') substr_pos++;
+					goto found;
+				case '^':
+					while(*(str+str_pos+i) != *(substr+substr_pos)) {
+						if (*(substr+substr_pos) == ']') goto found;
+						substr_pos++;
+					}
+					goto notfound;
+				default:
+					if (*(str+str_pos+i) == *(substr+substr_pos)) goto found;
+					else goto notfound;
+			}
+notfound:
+			break;
+found:
+			length_count++;
+			i++;
+			substr_pos++;
 		}
 		str_pos++;
-	}	
-	
-	if (substr_found) {
-		length = str_pos - substr_start_idx;
-		*begin = malloc(length+1 * sizeof(char));
-		for (int i = 0; i < length; i++) {
-			*(*begin+i) = *(str+substr_start_idx+i);
-		}
 	}
 	
 	return length;

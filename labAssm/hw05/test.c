@@ -37,6 +37,7 @@ int main(int argc, char *argv[]) {
 	printf("%s\n", str2);
 	my_strcat(&my_str2, cat_str);
 	printf("%s\n", my_str2);
+	free(my_str2);
 	printf("---------------------------------------------------\n\n");
 
 	// testing for strstr_match()
@@ -45,10 +46,41 @@ int main(int argc, char *argv[]) {
 	const char* substr = "down";
 	char* begin;
 	unsigned long length = my_strstr_match(str3, substr, &begin);
-	printf("Found substring: %s\n", begin);
 	printf("length: %ld\n", length);
-	printf("---------------------------------------------------\n\n");
+	if (length == 0) printf("Error: The substring is not found\n");
+	else printf("Found substring: %s\n", begin);
 	
+	const char* str4 = "Go and Help Alex";
+	const char* substr2 = "H[aet]lp Alex";
+	const char* substr3 = "Help A[^ehp]ex";
+	const char* substr4 = "Help A[^alm]ex";
+	const char* substr5 = "adjvoiw";
+	printf("Source string: %s\n", str4);
+	printf("Testing substr: %s\n", substr2);
+	length = my_strstr_match(str4, substr2, &begin);
+	printf("length: %ld\n", length);
+	if (length == 0) printf("Error: The substring is not found\n");
+	printf("Found substring: %s\n", begin);
+	
+	printf("Testing substr: %s\n", substr3);
+	length = my_strstr_match(str4, substr3, &begin);
+	printf("length: %ld\n", length);
+	if (length == 0) printf("Error: The substring is not found\n");
+	printf("Found substring: %s\n", begin);
+	
+	printf("Testing substr: %s\n", substr4);
+	length = my_strstr_match(str4, substr4, &begin);
+	printf("length: %ld\n", length);
+	if (length == 0) printf("Error: The substring is not found\n");
+	printf("Found substring: %s\n", begin);
+	
+	printf("Testing substr: %s\n", substr5);
+	length = my_strstr_match(str4, substr5, &begin);
+	printf("length: %ld\n", length);
+	if (length == 0) printf("Error: The substring is not found\n");
+	printf("Found substring: %s\n", begin);
+	
+	printf("---------------------------------------------------\n\n");
 
 	return 0;
 }
