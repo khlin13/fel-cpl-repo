@@ -121,7 +121,7 @@ unsigned long my_strstr_match(const char *str, const char *substr, char **begin)
  * param[out] begin      pointer to the beginning of the found substring or null pointer if not found
  * return The length of the found substring segment.
  * ------------------------------------------------------------------------------------ */
-	*begin = "";
+	*begin = (char*)0;
 	unsigned long length = 0;
 	int substr_found = 0;
 	int str_pos = 0;
