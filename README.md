@@ -16,9 +16,9 @@ It consists of two parts:
 - [x] HW01 - Reducing fractions
 - [x] HW02 - Calculator
 - [x] HW03 - Strings
-- [ ] HW04 - Calculator (Big Data)
-- [ ] HW05 - String library
-- [ ] HW06 - Data searching and processing
+- [x] HW04 - Calculator (Big Data)
+- [x] HW05 - String library
+- [x] HW06 - Data searching and processing
 
 
 ## Credits
